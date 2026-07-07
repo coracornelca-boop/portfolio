@@ -13,7 +13,7 @@ export const personalInfo = {
   nationality: "Congolaise",
   available: true,
   github: "https://github.com/cornelca",
-  linkedin: "#",
+  linkedin: "https://linkedin.com/in/cornelca",
   projectUrl: "https://eic-manager.servepics.com/login",
 };
 

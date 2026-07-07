@@ -177,17 +177,38 @@ body {
 
 /* Glass cards */
 .glass-card {
-  background: rgba(15, 31, 78, 0.5);
+  position: relative;
+  background: rgba(15, 31, 78, 0.45);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(245, 200, 66, 0.12);
   border-radius: 20px;
   transition: var(--transition-smooth);
 }
 
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 19px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--gold-400), transparent 50%, var(--accent-cyan));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  z-index: 1;
+}
+
 .glass-card:hover {
-  border-color: rgba(245, 200, 66, 0.3);
+  border-color: transparent;
   transform: translateY(-6px);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 200, 66, 0.15);
+}
+
+.glass-card:hover::after {
+  opacity: 1;
 }
 
 /* ==================== NAVBAR ==================== */
@@ -1168,6 +1189,60 @@ textarea.form-input {
   .info-grid { grid-template-columns: 1fr; }
   .qualities-grid { grid-template-columns: 1fr; }
   .contact-form { padding: 24px; }
+}
+
+/* Background glowing decorative orbs */
+.bg-glow-orbs {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.12;
+  animation: float-orbs 25s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  top: 10%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: var(--gold-400);
+  animation-duration: 20s;
+}
+
+.orb-2 {
+  top: 50%;
+  right: 10%;
+  width: 500px;
+  height: 500px;
+  background: var(--accent-blue);
+  animation-duration: 25s;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  bottom: 10%;
+  left: 30%;
+  width: 350px;
+  height: 350px;
+  background: var(--accent-cyan);
+  animation-duration: 18s;
+  animation-delay: -10s;
+}
+
+@keyframes float-orbs {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(-40px) scale(1.08) rotate(180deg); }
+  100% { transform: translateY(20px) scale(0.92) rotate(360deg); }
 }
 
 /* Par défaut sur l'écran, on cache complètement le CV imprimable */
