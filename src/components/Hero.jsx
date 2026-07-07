@@ -1,0 +1,124 @@
+import { useState, useEffect, useRef } from 'react';
+import { personalInfo, profile, stats } from '../data';
+
+const roles = ["Développeur Full Stack", "Développeur Laravel", "Développeur Mobile Flutter"];
+
+function TypeWriter({ words }) {
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const [blink, setBlink] = useState(true);
+
+  useEffect(() => {
+    if (subIndex === words[index].length + 1 && !deleting) {
+      setTimeout(() => setDeleting(true), 1800);
+      return;
+    }
+    if (subIndex === 0 && deleting) {
+      setDeleting(false);
+      setIndex(p => (p + 1) % words.length);
+      return;
+    }
+    const timeout = deleting ? 40 : 80;
+    const t = setTimeout(() => {
+      setSubIndex(p => p + (deleting ? -1 : 1));
+    }, timeout);
+    return () => clearTimeout(t);
+  }, [subIndex, index, deleting, words]);
+
+  useEffect(() => {
+    const t = setInterval(() => setBlink(p => !p), 530);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <span>
+      <strong>{words[index].substring(0, subIndex)}</strong>
+      <span style={{ color: 'var(--gold-400)', opacity: blink ? 1 : 0 }}>|</span>
+    </span>
+  );
+}
+
+export default function Hero() {
+  const handleScroll = (target) => {
+    document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section className="hero" id="home" aria-label="Introduction">
+      <div className="hero-bg" />
+      <div className="hero-grid" />
+
+      <div className="container">
+        <div className="hero-inner">
+          {/* Content */}
+          <div className="hero-content">
+            <div className="hero-badge">
+              <span className="badge">
+                <span style={{ animation: 'pulse-green 2s infinite' }}>🟢</span>
+                Disponible pour un stage / emploi / freelance
+              </span>
+            </div>
+
+            <h1 className="hero-name">
+              {personalInfo.name}<br />
+              <span className="highlight">{personalInfo.lastName}</span>
+            </h1>
+
+            <p className="hero-title">
+              {personalInfo.title} &nbsp;·&nbsp;&nbsp;
+              <TypeWriter words={roles} />
+            </p>
+
+            <p className="hero-description">{profile}</p>
+
+            <div className="hero-actions">
+              <button id="hero-contact-btn" className="btn-primary" onClick={() => handleScroll('contact')}>
+                ✉️ Me contacter
+              </button>
+              <button id="hero-projects-btn" className="btn-outline" onClick={() => handleScroll('projects')}>
+                🚀 Voir mes projets
+              </button>
+            </div>
+
+            <div className="hero-stats">
+              {stats.map((s, i) => (
+                <div className="stat-item" key={i}>
+                  <div className="stat-number">{s.number}</div>
+                  <div className="stat-label">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Avatar Visual */}
+          <div className="hero-visual">
+            <div className="hero-avatar-wrapper">
+              <div className="avatar-ring" />
+              <div className="avatar-ring-2" />
+              <img
+                src="/profile.png"
+                alt="Bitodi Cornelca Cliansens – Développeur Full Stack"
+                className="hero-avatar"
+              />
+              <div className="floating-badge badge-1">
+                <span className="badge-icon">💻</span>
+                <div className="badge-text">
+                  <strong>Full Stack Dev</strong>
+                  <span>Laravel · Flutter</span>
+                </div>
+              </div>
+              <div className="floating-badge badge-2">
+                <span className="badge-icon">🌍</span>
+                <div className="badge-text">
+                  <strong>Brazzaville</strong>
+                  <span>République du Congo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
