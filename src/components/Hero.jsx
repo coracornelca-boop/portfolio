@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { personalInfo, profile, stats } from '../data';
+import { Mail, Rocket, Code, MapPin } from 'lucide-react';
 
-const roles = ["Développeur Full Stack", "Développeur Laravel", "Développeur Mobile Flutter"];
+const roles = ["PHP • Laravel • MySQL", "Développeur Backend Laravel", "Développeur Full Stack"];
 
 function TypeWriter({ words }) {
   const [index, setIndex] = useState(0);
@@ -55,7 +56,7 @@ export default function Hero() {
           <div className="hero-content">
             <div className="hero-badge">
               <span className="badge">
-                <span style={{ animation: 'pulse-green 2s infinite' }}>🟢</span>
+                <span className="avail-dot" style={{ width: 6, height: 6 }} />
                 Disponible pour un stage / emploi / freelance
               </span>
             </div>
@@ -74,10 +75,10 @@ export default function Hero() {
 
             <div className="hero-actions">
               <button id="hero-contact-btn" className="btn-primary" onClick={() => handleScroll('contact')}>
-                ✉️ Me contacter
+                <Mail size={18} /> Me contacter
               </button>
               <button id="hero-projects-btn" className="btn-outline" onClick={() => handleScroll('projects')}>
-                🚀 Voir mes projets
+                <Rocket size={18} /> Voir mes projets
               </button>
             </div>
 
@@ -97,19 +98,19 @@ export default function Hero() {
               <div className="avatar-ring" />
               <div className="avatar-ring-2" />
               <img
-                src="/profile.png"
+                src={`${import.meta.env.BASE_URL}profile.png`}
                 alt="Bitodi Cornelca Cliansens – Développeur Full Stack"
                 className="hero-avatar"
               />
               <div className="floating-badge badge-1">
-                <span className="badge-icon">💻</span>
+                <span className="badge-icon"><Code size={18} /></span>
                 <div className="badge-text">
                   <strong>Full Stack Dev</strong>
-                  <span>Laravel · Flutter</span>
+                  <span>Laravel · React</span>
                 </div>
               </div>
               <div className="floating-badge badge-2">
-                <span className="badge-icon">🌍</span>
+                <span className="badge-icon"><MapPin size={18} /></span>
                 <div className="badge-text">
                   <strong>Brazzaville</strong>
                   <span>République du Congo</span>

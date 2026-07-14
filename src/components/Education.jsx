@@ -1,4 +1,12 @@
 import { education } from '../data';
+import { GraduationCap, FileText, Code, School } from 'lucide-react';
+
+const iconMap = {
+  "graduation-cap": GraduationCap,
+  "file-text": FileText,
+  "code": Code,
+  "school": School,
+};
 
 export default function Education() {
   return (
@@ -16,18 +24,22 @@ export default function Education() {
 
         <div style={{ maxWidth: 720 }}>
           <div className="timeline">
-            {education.map((item, i) => (
-              <div className="timeline-item" key={i} id={`edu-item-${i}`}>
-                <div className="timeline-dot" />
-                <div className="glass-card timeline-card">
-                  <div className="timeline-year">
-                    {item.icon}&nbsp; {item.period}
+            {education.map((item, i) => {
+              const IconComponent = iconMap[item.icon] || GraduationCap;
+              return (
+                <div className="timeline-item" key={i} id={`edu-item-${i}`}>
+                  <div className="timeline-dot" />
+                  <div className="glass-card timeline-card">
+                    <div className="timeline-year" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <IconComponent size={14} />
+                      {item.period}
+                    </div>
+                    <div className="timeline-degree">{item.degree}</div>
+                    <div className="timeline-school">{item.school}</div>
                   </div>
-                  <div className="timeline-degree">{item.degree}</div>
-                  <div className="timeline-school">{item.school}</div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

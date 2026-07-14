@@ -1,4 +1,5 @@
 import { personalInfo, profile, qualities } from '../data';
+import { Star, Calendar, Globe, MapPin, Mail, Gamepad2, BookOpen, ExternalLink, FileText } from 'lucide-react';
 
 export default function About() {
   return (
@@ -18,46 +19,47 @@ export default function About() {
           {/* Text */}
           <div className="about-text">
             <p>
-              Titulaire d'une <strong>Licence en Génie Logiciel</strong> et certifié{' '}
-              <strong>Laravel</strong> par l'École Numérique du Sénégal, je suis passionné
-              par la conception et le développement d'applications web, mobiles et logicielles.
+              <strong>Développeur Web Full Stack Junior</strong> titulaire d'une{' '}
+              <strong>Licence en Génie Logiciel</strong> et certifié{' '}
+              <strong>Laravel</strong>, je conçois et déploie des applications web complètes
+              de la base de données à l'interface utilisateur.
             </p>
             <p>
-              J'ai une solide expérience dans la création de{' '}
-              <strong>solutions numériques</strong>, la gestion de bases de données et le
-              développement d'<strong>API REST</strong>. J'ai conçu et déployé une{' '}
-              <strong>plateforme de gestion scolaire actuellement en production</strong>.
+              J'ai développé et mis en production une{' '}
+              <strong>plateforme de gestion scolaire</strong> utilisée quotidiennement
+              par un établissement scolaire, gérant les élèves, notes, paiements et bulletins.
             </p>
             <p>
-              Je suis disponible immédiatement pour un stage, un emploi ou une mission freelance.
-              Mon objectif est de contribuer à des projets innovants tout en continuant à évoluer
-              en tant que développeur.
+              Je cherche à mettre mes compétences en <strong>PHP/Laravel</strong> et{' '}
+              <strong>React</strong> au service d'une équipe technique pour contribuer
+              à des projets concrets à fort impact. Disponible immédiatement pour un
+              stage, un emploi ou une mission freelance.
             </p>
 
             {/* Info Grid */}
             <div className="info-grid">
               <div className="info-item">
-                <span className="info-label">🎂 Date de naissance</span>
+                <span className="info-label"><Calendar size={14} /> Date de naissance</span>
                 <span className="info-value">{personalInfo.birthDate}</span>
               </div>
               <div className="info-item">
-                <span className="info-label">🌍 Nationalité</span>
+                <span className="info-label"><Globe size={14} /> Nationalité</span>
                 <span className="info-value">{personalInfo.nationality}</span>
               </div>
               <div className="info-item">
-                <span className="info-label">📍 Lieu de naissance</span>
+                <span className="info-label"><MapPin size={14} /> Lieu de naissance</span>
                 <span className="info-value">Brazzaville</span>
               </div>
               <div className="info-item">
-                <span className="info-label">📧 Email</span>
+                <span className="info-label"><Mail size={14} /> Email</span>
                 <span className="info-value" style={{ fontSize: '0.82rem' }}>{personalInfo.email}</span>
               </div>
               <div className="info-item">
-                <span className="info-label">🎮 Passe-temps</span>
+                <span className="info-label"><Gamepad2 size={14} /> Passe-temps</span>
                 <span className="info-value">Musique, Sport, Jeux Vidéos</span>
               </div>
               <div className="info-item">
-                <span className="info-label">📚 Veille</span>
+                <span className="info-label"><BookOpen size={14} /> Veille</span>
                 <span className="info-value">Technologique</span>
               </div>
             </div>
@@ -72,7 +74,8 @@ export default function About() {
               color: 'var(--white)',
               marginBottom: 20,
             }}>
-              ⭐ Mes qualités
+              <Star size={20} style={{ verticalAlign: 'middle', marginRight: 8 }} />
+              Mes qualités
             </h3>
             <div className="qualities-grid">
               {qualities.map((q, i) => (
@@ -99,7 +102,7 @@ export default function About() {
                 className="btn-primary"
                 style={{ textDecoration: 'none' }}
               >
-                🌐 Projet phare
+                <ExternalLink size={18} /> Projet phare
               </a>
               <button
                 id="download-cv-btn"
@@ -107,7 +110,7 @@ export default function About() {
                 className="btn-outline"
                 style={{ cursor: 'pointer' }}
               >
-                📄 Générer CV (PDF)
+                <FileText size={18} /> Générer CV (PDF)
               </button>
             </div>
           </div>

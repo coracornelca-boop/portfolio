@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { skillCategories, languages } from '../data';
+import { Languages, Code, Layers, Database, Wrench } from 'lucide-react';
+
+const skillIconMap = {
+  code: Code,
+  layers: Layers,
+  database: Database,
+  wrench: Wrench,
+};
 
 function LanguageBar({ name, level, label, visible }) {
   return (
     <div className="lang-item">
       <div className="lang-header">
         <span className="lang-name">{name}</span>
-        <span className="lang-pct">{level}% – {label}</span>
+        <span className="lang-pct">{label}</span>
       </div>
       <div className="lang-bar">
         <div
@@ -46,24 +54,32 @@ export default function Skills() {
 
         {/* Skills Cards */}
         <div className="skills-grid">
-          {skillCategories.map((cat, i) => (
-            <div className="glass-card skill-card" key={i}>
-              <div className="skill-card-header">
-                <div className={`skill-icon ${cat.iconClass}`}>{cat.icon}</div>
-                <div className="skill-card-title">{cat.title}</div>
+          {skillCategories.map((cat, i) => {
+            const IconComponent = skillIconMap[cat.icon] || Code;
+            return (
+              <div className="glass-card skill-card" key={i}>
+                <div className="skill-card-header">
+                  <div className={`skill-icon ${cat.iconClass}`}>
+                    <IconComponent size={22} />
+                  </div>
+                  <div className="skill-card-title">{cat.title}</div>
+                </div>
+                <div className="skill-tags">
+                  {cat.tags.map((tag, j) => (
+                    <span className="skill-tag" key={j}>{tag}</span>
+                  ))}
+                </div>
               </div>
-              <div className="skill-tags">
-                {cat.tags.map((tag, j) => (
-                  <span className="skill-tag" key={j}>{tag}</span>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Languages */}
         <div className="glass-card" style={{ padding: '36px', maxWidth: 600 }} ref={ref}>
-          <h3 className="languages-title">🌍 Langues parlées</h3>
+          <h3 className="languages-title">
+            <Languages size={22} style={{ verticalAlign: 'middle', marginRight: 8 }} />
+            Langues parlées
+          </h3>
           <div className="lang-bars">
             {languages.map((lang, i) => (
               <LanguageBar key={i} {...lang} visible={visible} />

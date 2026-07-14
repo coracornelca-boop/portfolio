@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { personalInfo } from '../data';
+import { Smartphone, Mail, MapPin, Globe, Send } from 'lucide-react';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -9,7 +10,6 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Build mailto link
     const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(form.subject || 'Contact depuis portfolio')}&body=${encodeURIComponent(`Nom: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
     window.location.href = mailto;
     setSent(true);
@@ -49,7 +49,7 @@ export default function Contact() {
                 className="contact-item"
                 aria-label="WhatsApp"
               >
-                <div className="contact-item-icon">📱</div>
+                <div className="contact-item-icon"><Smartphone size={20} /></div>
                 <div className="contact-item-text">
                   <strong>WhatsApp</strong>
                   <span>{personalInfo.phone}</span>
@@ -62,7 +62,7 @@ export default function Contact() {
                 className="contact-item"
                 aria-label="Email"
               >
-                <div className="contact-item-icon">✉️</div>
+                <div className="contact-item-icon"><Mail size={20} /></div>
                 <div className="contact-item-text">
                   <strong>Email</strong>
                   <span>{personalInfo.email}</span>
@@ -70,7 +70,7 @@ export default function Contact() {
               </a>
 
               <div className="contact-item" style={{ cursor: 'default' }} aria-label="Adresse">
-                <div className="contact-item-icon">📍</div>
+                <div className="contact-item-icon"><MapPin size={20} /></div>
                 <div className="contact-item-text">
                   <strong>Adresse</strong>
                   <span>{personalInfo.address}, Brazzaville</span>
@@ -85,7 +85,7 @@ export default function Contact() {
                 className="contact-item"
                 aria-label="Projet en production"
               >
-                <div className="contact-item-icon">🌐</div>
+                <div className="contact-item-icon"><Globe size={20} /></div>
                 <div className="contact-item-text">
                   <strong>Projet en production</strong>
                   <span>eic-manager.servepics.com</span>
@@ -102,8 +102,11 @@ export default function Contact() {
               fontWeight: 700,
               marginBottom: 24,
               color: 'var(--white)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
             }}>
-              ✉️ Envoyer un message
+              <Send size={20} /> Envoyer un message
             </h3>
 
             <form onSubmit={handleSubmit} noValidate>
@@ -167,7 +170,7 @@ export default function Contact() {
                 type="submit"
                 className="btn-primary btn-submit"
               >
-                {sent ? '✅ Message envoyé !' : '🚀 Envoyer le message'}
+                {sent ? '✅ Message envoyé !' : <><Send size={18} /> Envoyer le message</>}
               </button>
             </form>
           </div>
