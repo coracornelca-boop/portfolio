@@ -8,6 +8,20 @@ const iconMap = {
   users: Users,
 };
 
+const projectImages = {
+  1: '/eic_manager_mockup.png',
+  2: '/faaki_energie_mockup.png',
+  3: '/eic_website_mockup.png',
+  4: '/scout_website_mockup.png',
+};
+
+const projectCategoryLabels = {
+  1: 'Dashboard / Application Web',
+  2: 'Application Mobile / Flutter',
+  3: 'Site Web Vitrine / React',
+  4: 'Portail Scout / React',
+};
+
 export default function Projects() {
   return (
     <section className="section" id="projects" aria-label="Projets">
@@ -25,19 +39,31 @@ export default function Projects() {
         <div className="projects-grid">
           {projects.map((project) => {
             const IconComponent = iconMap[project.icon] || Globe;
+            const imgPath = projectImages[project.id];
+            const catLabel = projectCategoryLabels[project.id];
+            
             return (
               <article className="glass-card project-card" key={project.id} id={`project-${project.id}`}>
-                <div className="project-card-header">
-                  <div className="project-icon">
-                    <IconComponent size={24} color="var(--gold-400)" />
+                {imgPath && (
+                  <div className="project-image-container">
+                    <img src={imgPath} alt={project.title} className="project-image" />
+                    <div className="project-image-overlay" />
+                    <div className="project-year-badge">{project.year}</div>
                   </div>
-                  <span className="project-year">{project.year}</span>
-                </div>
-
+                )}
+                
                 <div className="project-body">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+                    <div className="project-mini-icon">
+                      <IconComponent size={14} color="var(--purple)" />
+                    </div>
+                    <span className="project-category-tag">{catLabel}</span>
+                  </div>
+                  
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-subtitle">{project.subtitle}</p>
                   <p className="project-description">{project.description}</p>
+                  
                   <ul className="project-features">
                     {project.features.map((f, i) => (
                       <li key={i}>{f}</li>
@@ -60,17 +86,17 @@ export default function Projects() {
                       id={`project-link-${project.id}`}
                       aria-label={`Voir le projet ${project.title}`}
                     >
-                      {project.linkLabel} <ExternalLink size={14} />
+                      <span>{project.linkLabel}</span> <ExternalLink size={13} />
                     </a>
                   ) : (
                     <span style={{
-                      color: 'var(--gray-500)',
+                      color: 'var(--text-muted)',
                       fontSize: '0.82rem',
                       display: 'flex',
                       alignItems: 'center',
                       gap: 6,
                     }}>
-                      <Wrench size={14} /> {project.linkLabel}
+                      <Wrench size={13} /> {project.linkLabel}
                     </span>
                   )}
                 </div>

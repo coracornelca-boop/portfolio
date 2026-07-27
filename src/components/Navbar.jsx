@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Send } from 'lucide-react';
 
 const navItems = [
   { label: 'Accueil', href: '#home' },
@@ -57,6 +58,7 @@ export default function Navbar() {
                 aria-current={active === item.href ? 'page' : undefined}
               >
                 {item.label}
+                {item.label === 'Contact' && <Send size={13} style={{ marginLeft: 6, verticalAlign: 'middle' }} />}
               </a>
             </li>
           ))}

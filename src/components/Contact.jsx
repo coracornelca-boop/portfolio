@@ -30,85 +30,21 @@ export default function Contact() {
         </div>
 
         <div className="contact-wrapper">
-          {/* Info side */}
-          <div className="contact-info">
-            <h3 className="contact-headline">
-              Prêt à donner vie à<br />votre <span>prochain projet</span> ?
-            </h3>
-            <p className="contact-subtext">
-              Je suis actuellement disponible et à la recherche d'opportunités professionnelles.
-              Que vous ayez un projet à développer ou une opportunité à partager, contactez-moi !
-            </p>
-
-            <div className="contact-items">
-              <a
-                id="contact-whatsapp"
-                href={`https://wa.me/${personalInfo.phone.replace(/\s/g, '').replace('+', '')}`}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-item"
-                aria-label="WhatsApp"
-              >
-                <div className="contact-item-icon"><Smartphone size={20} /></div>
-                <div className="contact-item-text">
-                  <strong>WhatsApp</strong>
-                  <span>{personalInfo.phone}</span>
-                </div>
-              </a>
-
-              <a
-                id="contact-email"
-                href={`mailto:${personalInfo.email}`}
-                className="contact-item"
-                aria-label="Email"
-              >
-                <div className="contact-item-icon"><Mail size={20} /></div>
-                <div className="contact-item-text">
-                  <strong>Email</strong>
-                  <span>{personalInfo.email}</span>
-                </div>
-              </a>
-
-              <div className="contact-item" style={{ cursor: 'default' }} aria-label="Adresse">
-                <div className="contact-item-icon"><MapPin size={20} /></div>
-                <div className="contact-item-text">
-                  <strong>Adresse</strong>
-                  <span>{personalInfo.address}, Brazzaville</span>
-                </div>
-              </div>
-
-              <a
-                id="contact-project"
-                href={personalInfo.projectUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-item"
-                aria-label="Projet en production"
-              >
-                <div className="contact-item-icon"><Globe size={20} /></div>
-                <div className="contact-item-text">
-                  <strong>Projet en production</strong>
-                  <span>eic-manager.servepics.com</span>
-                </div>
-              </a>
+          {/* Column 1: Promo Gradient Card */}
+          <div className="contact-promo-panel">
+            <div className="promo-panel-icon-box">
+              <Send size={24} />
             </div>
+            <h3 className="promo-panel-title">
+              Travaillons<br />Ensemble !
+            </h3>
+            <p className="promo-panel-desc">
+              Vous avez un projet en tête ou une opportunité à partager ? Créons quelque chose d'incroyable.
+            </p>
           </div>
 
-          {/* Form */}
-          <div className="glass-card contact-form">
-            <h3 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.2rem',
-              fontWeight: 700,
-              marginBottom: 24,
-              color: 'var(--white)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-            }}>
-              <Send size={20} /> Envoyer un message
-            </h3>
-
+          {/* Column 2: Form */}
+          <div className="glass-card contact-form-panel">
             <form onSubmit={handleSubmit} noValidate>
               <div className="form-row">
                 <div className="form-group">
@@ -170,9 +106,63 @@ export default function Contact() {
                 type="submit"
                 className="btn-primary btn-submit"
               >
-                {sent ? '✅ Message envoyé !' : <><Send size={18} /> Envoyer le message</>}
+                {sent ? '✅ Message envoyé !' : <><Send size={16} /> Envoyer le message</>}
               </button>
             </form>
+          </div>
+
+          {/* Column 3: Contact Info */}
+          <div className="contact-info-panel">
+            <a
+              id="contact-email"
+              href={`mailto:${personalInfo.email}`}
+              className="contact-info-card"
+              aria-label="Email"
+            >
+              <div className="info-card-icon"><Mail size={16} /></div>
+              <div className="info-card-content">
+                <span className="info-card-label">Email</span>
+                <strong className="info-card-value">{personalInfo.email}</strong>
+              </div>
+            </a>
+
+            <a
+              id="contact-whatsapp"
+              href={`https://wa.me/${personalInfo.phone.replace(/\s/g, '').replace('+', '')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-info-card"
+              aria-label="WhatsApp"
+            >
+              <div className="info-card-icon"><Smartphone size={16} /></div>
+              <div className="info-card-content">
+                <span className="info-card-label">WhatsApp / Téléphone</span>
+                <strong className="info-card-value">{personalInfo.phone}</strong>
+              </div>
+            </a>
+
+            <div className="contact-info-card" style={{ cursor: 'default' }} aria-label="Adresse">
+              <div className="info-card-icon"><MapPin size={16} /></div>
+              <div className="info-card-content">
+                <span className="info-card-label">Adresse</span>
+                <strong className="info-card-value">{personalInfo.address}</strong>
+              </div>
+            </div>
+
+            <a
+              id="contact-project"
+              href={personalInfo.projectUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-info-card"
+              aria-label="Projet phare"
+            >
+              <div className="info-card-icon"><Globe size={16} /></div>
+              <div className="info-card-content">
+                <span className="info-card-label">Projet en production</span>
+                <strong className="info-card-value">eic-manager.servepics.com</strong>
+              </div>
+            </a>
           </div>
         </div>
       </div>

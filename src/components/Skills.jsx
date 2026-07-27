@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { skillCategories, languages } from '../data';
-import { Languages, Code, Layers, Database, Wrench } from 'lucide-react';
+import { Languages, Code, Layers, Database, Wrench, ArrowRight } from 'lucide-react';
 
 const skillIconMap = {
   code: Code,
@@ -39,6 +39,11 @@ export default function Skills() {
     return () => observer.disconnect();
   }, []);
 
+  const handleProjectsScroll = (e) => {
+    e.preventDefault();
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="section skills-section" id="skills" aria-label="Compétences">
       <div className="container">
@@ -68,6 +73,12 @@ export default function Skills() {
                   {cat.tags.map((tag, j) => (
                     <span className="skill-tag" key={j}>{tag}</span>
                   ))}
+                </div>
+                <div className="skill-card-footer">
+                  <a href="#projects" className="skill-learn-more" onClick={handleProjectsScroll}>
+                    <span>Voir les projets</span>
+                    <ArrowRight size={14} />
+                  </a>
                 </div>
               </div>
             );

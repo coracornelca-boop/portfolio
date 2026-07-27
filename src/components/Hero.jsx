@@ -61,9 +61,9 @@ export default function Hero() {
               </span>
             </div>
 
+            <p className="hero-hello">HELLO, I'M</p>
             <h1 className="hero-name">
-              {personalInfo.name}<br />
-              <span className="highlight">{personalInfo.lastName}</span>
+              {personalInfo.name} <span className="highlight">{personalInfo.lastName}</span>
             </h1>
 
             <p className="hero-title">
@@ -82,19 +82,22 @@ export default function Hero() {
               </button>
             </div>
 
-            <div className="hero-stats">
-              {stats.map((s, i) => (
-                <div className="stat-item" key={i}>
-                  <div className="stat-number">{s.number}</div>
-                  <div className="stat-label">{s.label}</div>
-                </div>
-              ))}
+            <div className="hero-trusted">
+              <span className="trusted-title">TECHNOLOGIES FAVORITES</span>
+              <div className="trusted-logos">
+                <span>PHP</span>
+                <span>Laravel</span>
+                <span>React</span>
+                <span>MySQL</span>
+                <span>GitHub</span>
+              </div>
             </div>
           </div>
 
           {/* Avatar Visual */}
           <div className="hero-visual">
             <div className="hero-avatar-wrapper">
+              <div className="avatar-glow-bg" />
               <div className="avatar-ring" />
               <div className="avatar-ring-2" />
               <img
@@ -109,12 +112,10 @@ export default function Hero() {
                   <span>Laravel · React</span>
                 </div>
               </div>
-              <div className="floating-badge badge-2">
-                <span className="badge-icon"><MapPin size={18} /></span>
-                <div className="badge-text">
-                  <strong>Brazzaville</strong>
-                  <span>République du Congo</span>
-                </div>
+              
+              <div className="floating-experience-card">
+                <span className="exp-num">2+</span>
+                <span className="exp-label">Projets<br />Déployés</span>
               </div>
             </div>
           </div>
