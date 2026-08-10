@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="footer-name">
           Bitodi Cornelca<span> Cliansens</span>
         </div>
-        <p className="footer-tagline">Développeur Web Full Stack Junior · PHP • Laravel • MySQL</p>
+        <p className="footer-tagline">Développeur Mobile Flutter · DART • FLUTTER • FLUTTERFLOW • POSTGRESQL • SUPABASE • API REST</p>
 
         {/* Social links */}
         <div className="footer-socials" role="list" aria-label="Liens sociaux">

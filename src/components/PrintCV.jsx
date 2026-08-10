@@ -158,7 +158,7 @@ export default function PrintCV() {
           <h1 className="print-name">BITODI</h1>
           <h1 className="print-lastname">CORNELCA CLIANSENS</h1>
           <div className="print-subtitle-bar">
-            Développeur Web Full Stack Junior | PHP • Laravel • MySQL
+            DÉVELOPPEUR MOBILE FLUTTER | DART • FLUTTER • FLUTTERFLOW • POSTGRESQL • SUPABASE • API REST
           </div>
         </header>
 

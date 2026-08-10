@@ -3,8 +3,8 @@
 export const personalInfo = {
   name: "Bitodi Cornelca",
   lastName: "Cliansens",
-  title: "Développeur Web Full Stack Junior",
-  roles: ["PHP • Laravel • MySQL", "Développeur Backend Laravel", "Développeur Full Stack"],
+  title: "Développeur Mobile Flutter",
+  roles: ["DART • FLUTTER • FLUTTERFLOW", "POSTGRESQL • SUPABASE • API REST", "Développeur Mobile Flutter"],
   email: "coracornelca@gmail.com",
   phone: "+242 06 467 43 14",
   location: "Brazzaville, République du Congo",
@@ -18,7 +18,7 @@ export const personalInfo = {
   projectUrl: "https://eic-manager.servepics.com/login",
 };
 
-export const profile = `Développeur Web Full Stack Junior titulaire d'une Licence en Génie Logiciel et certifié Laravel, je conçois et déploie des applications web complètes de la base de données à l'interface utilisateur. J'ai développé et mis en production une plateforme de gestion scolaire utilisée quotidiennement par un établissement scolaire, gérant les élèves, notes, paiements et bulletins. Je cherche à mettre mes compétences en PHP/Laravel et React au service d'une équipe technique pour contribuer à des projets concrets à fort impact.`;
+export const profile = `Diplômé d’une Licence en Génie Logiciel et certifié Laravel, je suis développeur spécialisé dans la conception et le développement d’applications mobiles avec Flutter et Dart. Je maîtrise la création d’interfaces modernes et responsives, l’intégration d’API et la gestion des bases de données PostgreSQL. Autonome, rigoureux et passionné par le développement mobile, je suis capable de participer à la conception technique d’un projet, de développer des fonctionnalités performantes et de collaborer efficacement avec une équipe pour faire évoluer une application.`;
 
 export const qualities = [
   "Esprit d'équipe",
@@ -63,25 +63,25 @@ export const skillCategories = [
     icon: "code",
     iconClass: "php",
     title: "Langages",
-    tags: ["PHP", "JavaScript", "HTML5", "CSS3"],
+    tags: ["Dart", "PHP", "JavaScript", "HTML5", "CSS3"],
   },
   {
     icon: "layers",
     iconClass: "frontend",
-    title: "Frameworks",
-    tags: ["Laravel", "React", "Bootstrap"],
+    title: "Mobile & Frameworks",
+    tags: ["Flutter", "FlutterFlow", "Laravel", "React"],
   },
   {
     icon: "database",
     iconClass: "db",
-    title: "Base de données",
-    tags: ["MySQL", "MongoDB"],
+    title: "Bases de données",
+    tags: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"],
   },
   {
     icon: "wrench",
     iconClass: "tools",
-    title: "Outils",
-    tags: ["Git", "GitHub", "VS Code", "API REST", "Node.js"],
+    title: "Autres compétences",
+    tags: ["API REST", "Conception d’interfaces UI/UX", "Architecture d’applications", "Git / GitHub", "Conception UML", "Responsive Design"],
   },
 ];
 

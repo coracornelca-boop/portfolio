@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { personalInfo, profile, stats } from '../data';
 import { Mail, Rocket, Code, MapPin } from 'lucide-react';
 
-const roles = ["PHP • Laravel • MySQL", "Développeur Backend Laravel", "Développeur Full Stack"];
+const roles = ["DART • FLUTTER • FLUTTERFLOW", "POSTGRESQL • SUPABASE • API REST", "Développeur Mobile Flutter"];
 
 function TypeWriter({ words }) {
   const [index, setIndex] = useState(0);
@@ -85,11 +85,12 @@ export default function Hero() {
             <div className="hero-trusted">
               <span className="trusted-title">TECHNOLOGIES FAVORITES</span>
               <div className="trusted-logos">
-                <span>PHP</span>
-                <span>Laravel</span>
-                <span>React</span>
-                <span>MySQL</span>
-                <span>GitHub</span>
+                <span>Flutter</span>
+                <span>Dart</span>
+                <span>FlutterFlow</span>
+                <span>PostgreSQL</span>
+                <span>Supabase</span>
+                <span>API REST</span>
               </div>
             </div>
           </div>
@@ -102,14 +103,14 @@ export default function Hero() {
               <div className="avatar-ring-2" />
               <img
                 src={`${import.meta.env.BASE_URL}profile.png`}
-                alt="Bitodi Cornelca Cliansens – Développeur Full Stack"
+                alt="Bitodi Cornelca Cliansens – Développeur Mobile Flutter"
                 className="hero-avatar"
               />
               <div className="floating-badge badge-1">
                 <span className="badge-icon"><Code size={18} /></span>
                 <div className="badge-text">
-                  <strong>Full Stack Dev</strong>
-                  <span>Laravel · React</span>
+                  <strong>Mobile Dev</strong>
+                  <span>Flutter · Dart</span>
                 </div>
               </div>
               

@@ -19,21 +19,15 @@ export default function About() {
           {/* Text */}
           <div className="about-text">
             <p>
-              <strong>Développeur Web Full Stack Junior</strong> titulaire d'une{' '}
-              <strong>Licence en Génie Logiciel</strong> et certifié{' '}
-              <strong>Laravel</strong>, je conçois et déploie des applications web complètes
-              de la base de données à l'interface utilisateur.
+              <strong>Diplômé d’une Licence en Génie Logiciel</strong> et certifié{' '}
+              <strong>Laravel</strong>, je suis développeur spécialisé dans la conception et le développement
+              d’applications mobiles avec <strong>Flutter</strong> et <strong>Dart</strong>.
             </p>
             <p>
-              J'ai développé et mis en production une{' '}
-              <strong>plateforme de gestion scolaire</strong> utilisée quotidiennement
-              par un établissement scolaire, gérant les élèves, notes, paiements et bulletins.
+              Je maîtrise la création d’interfaces modernes et responsives, l’intégration d’<strong>API</strong> et la gestion des bases de données <strong>PostgreSQL</strong>.
             </p>
             <p>
-              Je cherche à mettre mes compétences en <strong>PHP/Laravel</strong> et{' '}
-              <strong>React</strong> au service d'une équipe technique pour contribuer
-              à des projets concrets à fort impact. Disponible immédiatement pour un
-              stage, un emploi ou une mission freelance.
+              Autonome, rigoureux et passionné par le développement mobile, je suis capable de participer à la conception technique d’un projet, de développer des fonctionnalités performantes et de collaborer efficacement avec une équipe pour faire évoluer une application.
             </p>
 
             {/* Info Grid */}
