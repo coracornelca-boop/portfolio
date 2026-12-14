@@ -60,12 +60,6 @@ export const education = [
 
 export const skillCategories = [
   {
-    icon: "code",
-    iconClass: "php",
-    title: "Langages",
-    tags: ["Dart", "PHP", "JavaScript", "HTML5", "CSS3"],
-  },
-  {
     icon: "layers",
     iconClass: "frontend",
     title: "Mobile & Frameworks",
@@ -75,7 +69,7 @@ export const skillCategories = [
     icon: "database",
     iconClass: "db",
     title: "Bases de données",
-    tags: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"],
+    tags: ["Firebase", "Supabase"],
   },
   {
     icon: "wrench",
@@ -92,6 +86,20 @@ export const languages = [
 ];
 
 export const experiences = [
+  {
+    id: 3,
+    role: "Développeur mobile Flutter — Freelance",
+    company: "Ntemo",
+    period: "Oct. 2026 – aujourd'hui",
+    location: null,
+    tasks: [
+      "Développement des applications mobiles Kitunga et Mobembo Line avec Flutter et FlutterFlow",
+      "Mise en place de Firebase et Google Cloud pour les deux applications",
+      "Développement des API Laravel de Mobembo Line",
+      "Publication des deux applications sur l'App Store et Google Play",
+    ],
+    result: "Kitunga et Mobembo Line sont disponibles sur l'App Store et Google Play",
+  },
   {
     id: 1,
     role: "Développeur Full Stack — Freelance",
@@ -122,6 +130,34 @@ export const experiences = [
 ];
 
 export const projects = [
+  {
+    id: 5,
+    icon: "shopping-cart",
+    year: "2026",
+    title: "Kitunga",
+    subtitle: "Application de shopping en ligne",
+    description: "Application mobile de shopping en ligne pour commander auprès de restaurants et d'autres commerces.",
+    features: [],
+    tech: ["Flutter", "FlutterFlow", "Firebase", "Google Cloud"],
+    link: null,
+    linkLabel: "Disponible sur l'App Store et Google Play",
+    status: "production",
+    github: null,
+  },
+  {
+    id: 6,
+    icon: "ticket",
+    year: "2026",
+    title: "Mobembo Line",
+    subtitle: "Achat et réservation de billets",
+    description: "Application mobile pour acheter ou réserver son billet depuis chez soi.",
+    features: [],
+    tech: ["Flutter", "FlutterFlow", "Firebase", "Google Cloud", "Laravel"],
+    link: null,
+    linkLabel: "Disponible sur l'App Store et Google Play",
+    status: "production",
+    github: null,
+  },
   {
     id: 1,
     icon: "school",

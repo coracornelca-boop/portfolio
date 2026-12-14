@@ -20,35 +20,18 @@ export default function Contact() {
     <section className="section" id="contact" aria-label="Contact">
       <div className="container">
         <div className="section-header">
-          <span className="badge">Contact</span>
-          <h2 className="section-title" style={{ marginTop: 12 }}>
-            Travaillons <span>Ensemble</span>
-          </h2>
+          <h2 className="section-title">Travaillons ensemble</h2>
           <p className="section-subtitle">
-            Disponible pour un stage, un emploi ou une mission freelance. N'hésitez pas à me contacter !
+            Disponible pour un emploi ou une mission freelance
           </p>
         </div>
 
         <div className="contact-wrapper">
-          {/* Column 1: Promo Gradient Card */}
-          <div className="contact-promo-panel">
-            <div className="promo-panel-icon-box">
-              <Send size={24} />
-            </div>
-            <h3 className="promo-panel-title">
-              Travaillons<br />Ensemble !
-            </h3>
-            <p className="promo-panel-desc">
-              Vous avez un projet en tête ou une opportunité à partager ? Créons quelque chose d'incroyable.
-            </p>
-          </div>
-
-          {/* Column 2: Form */}
-          <div className="glass-card contact-form-panel">
+          <div className="panel">
             <form onSubmit={handleSubmit} noValidate>
               <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="contact-name" className="form-label">Votre nom</label>
+                  <label htmlFor="contact-name" className="form-label">Nom</label>
                   <input
                     id="contact-name"
                     className="form-input"
@@ -61,7 +44,7 @@ export default function Contact() {
                   />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="contact-email-input" className="form-label">Votre email</label>
+                  <label htmlFor="contact-email-input" className="form-label">Email</label>
                   <input
                     id="contact-email-input"
                     className="form-input"
@@ -82,7 +65,7 @@ export default function Contact() {
                   className="form-input"
                   type="text"
                   name="subject"
-                  placeholder="Proposition de stage, projet freelance..."
+                  placeholder="Emploi, freelance"
                   value={form.subject}
                   onChange={handleChange}
                 />
@@ -94,7 +77,7 @@ export default function Contact() {
                   id="contact-message"
                   className="form-input"
                   name="message"
-                  placeholder="Décrivez votre projet ou opportunité..."
+                  placeholder="Votre projet ou votre proposition"
                   value={form.message}
                   onChange={handleChange}
                   required
@@ -104,14 +87,13 @@ export default function Contact() {
               <button
                 id="contact-submit-btn"
                 type="submit"
-                className="btn-primary btn-submit"
+                className="btn btn-primary btn-block"
               >
-                {sent ? '✅ Message envoyé !' : <><Send size={16} /> Envoyer le message</>}
+                {sent ? 'Messagerie ouverte' : <><Send size={16} strokeWidth={1.5} /> Envoyer le message</>}
               </button>
             </form>
           </div>
 
-          {/* Column 3: Contact Info */}
           <div className="contact-info-panel">
             <a
               id="contact-email"
@@ -119,7 +101,7 @@ export default function Contact() {
               className="contact-info-card"
               aria-label="Email"
             >
-              <div className="info-card-icon"><Mail size={16} /></div>
+              <Mail size={16} strokeWidth={1.5} />
               <div className="info-card-content">
                 <span className="info-card-label">Email</span>
                 <strong className="info-card-value">{personalInfo.email}</strong>
@@ -134,15 +116,15 @@ export default function Contact() {
               className="contact-info-card"
               aria-label="WhatsApp"
             >
-              <div className="info-card-icon"><Smartphone size={16} /></div>
+              <Smartphone size={16} strokeWidth={1.5} />
               <div className="info-card-content">
-                <span className="info-card-label">WhatsApp / Téléphone</span>
+                <span className="info-card-label">WhatsApp et téléphone</span>
                 <strong className="info-card-value">{personalInfo.phone}</strong>
               </div>
             </a>
 
-            <div className="contact-info-card" style={{ cursor: 'default' }} aria-label="Adresse">
-              <div className="info-card-icon"><MapPin size={16} /></div>
+            <div className="contact-info-card" aria-label="Adresse">
+              <MapPin size={16} strokeWidth={1.5} />
               <div className="info-card-content">
                 <span className="info-card-label">Adresse</span>
                 <strong className="info-card-value">{personalInfo.address}</strong>
@@ -157,7 +139,7 @@ export default function Contact() {
               className="contact-info-card"
               aria-label="Projet phare"
             >
-              <div className="info-card-icon"><Globe size={16} /></div>
+              <Globe size={16} strokeWidth={1.5} />
               <div className="info-card-content">
                 <span className="info-card-label">Projet en production</span>
                 <strong className="info-card-value">eic-manager.servepics.com</strong>

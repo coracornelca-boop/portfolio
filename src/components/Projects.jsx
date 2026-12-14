@@ -1,25 +1,25 @@
 import { projects } from '../data';
-import { School, Fuel, Globe, Users, ExternalLink, Wrench } from 'lucide-react';
-
-const iconMap = {
-  school: School,
-  fuel: Fuel,
-  globe: Globe,
-  users: Users,
-};
+import { ExternalLink } from 'lucide-react';
 
 const projectImages = {
   1: '/eic_manager_mockup.png',
   2: '/faaki_energie_mockup.png',
   3: '/eic_website_mockup.png',
   4: '/scout_website_mockup.png',
+  5: '/kitunga_logo.png',
+  6: '/mobembo_line_logo.png',
 };
 
+// Ces visuels sont des logos sur fond blanc, pas des captures d'écran
+const logoProjects = new Set([5, 6]);
+
 const projectCategoryLabels = {
-  1: 'Dashboard / Application Web',
-  2: 'Application Mobile / Flutter',
-  3: 'Site Web Vitrine / React',
-  4: 'Portail Scout / React',
+  1: 'Application web',
+  2: 'Application mobile · Flutter',
+  3: 'Site vitrine · React',
+  4: 'Site web · React',
+  5: 'Application mobile · Flutter',
+  6: 'Application mobile · Flutter',
 };
 
 export default function Projects() {
@@ -27,78 +27,70 @@ export default function Projects() {
     <section className="section" id="projects" aria-label="Projets">
       <div className="container">
         <div className="section-header">
-          <span className="badge">Projets</span>
-          <h2 className="section-title" style={{ marginTop: 12 }}>
-            Réalisations <span>Concrètes</span>
-          </h2>
+          <h2 className="section-title">Réalisations</h2>
           <p className="section-subtitle">
-            Des solutions que j'ai conçues, développées et déployées.
+            Des projets conçus, développés et mis en ligne
           </p>
         </div>
 
         <div className="projects-grid">
           {projects.map((project) => {
-            const IconComponent = iconMap[project.icon] || Globe;
             const imgPath = projectImages[project.id];
             const catLabel = projectCategoryLabels[project.id];
-            
+
             return (
-              <article className="glass-card project-card" key={project.id} id={`project-${project.id}`}>
+              <article
+                className="project-card"
+                key={project.id}
+                id={`project-${project.id}`}
+              >
                 {imgPath && (
-                  <div className="project-image-container">
-                    <img src={imgPath} alt={project.title} className="project-image" />
-                    <div className="project-image-overlay" />
-                    <div className="project-year-badge">{project.year}</div>
+                  <div className={`project-media ${logoProjects.has(project.id) ? 'logo' : ''}`}>
+                    <img src={imgPath} alt={project.title} loading="lazy" />
                   </div>
                 )}
-                
-                <div className="project-body">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                    <div className="project-mini-icon">
-                      <IconComponent size={14} color="var(--purple)" />
-                    </div>
-                    <span className="project-category-tag">{catLabel}</span>
-                  </div>
-                  
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-subtitle">{project.subtitle}</p>
-                  <p className="project-description">{project.description}</p>
-                  
-                  <ul className="project-features">
-                    {project.features.map((f, i) => (
-                      <li key={i}>{f}</li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="project-footer">
-                  <div className="project-tech">
-                    {project.tech.map((t, i) => (
-                      <span className="tech-chip" key={i}>{t}</span>
-                    ))}
+                <div className="project-content">
+                  <div className="project-body">
+                    <div className="project-meta">
+                      <span>{catLabel}</span>
+                      <span>{project.year}</span>
+                    </div>
+
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="project-subtitle">{project.subtitle}</p>
+                    <p className="project-description">{project.description}</p>
+
+                    {project.features.length > 0 && (
+                      <ul className="project-features">
+                        {project.features.map((f) => (
+                          <li key={f}>{f}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-link"
-                      id={`project-link-${project.id}`}
-                      aria-label={`Voir le projet ${project.title}`}
-                    >
-                      <span>{project.linkLabel}</span> <ExternalLink size={13} />
-                    </a>
-                  ) : (
-                    <span style={{
-                      color: 'var(--text-muted)',
-                      fontSize: '0.82rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 6,
-                    }}>
-                      <Wrench size={13} /> {project.linkLabel}
-                    </span>
-                  )}
+
+                  <div className="project-footer">
+                    <div className="project-tech">
+                      {project.tech.map((t) => (
+                        <span className="tech-chip" key={t}>{t}</span>
+                      ))}
+                    </div>
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link"
+                        id={`project-link-${project.id}`}
+                        aria-label={`Voir le projet ${project.title}`}
+                      >
+                        <span>{project.linkLabel}</span> <ExternalLink size={14} strokeWidth={1.5} />
+                      </a>
+                    ) : (
+                      <span className="project-wip">{project.linkLabel}</span>
+                    )}
+                  </div>
                 </div>
               </article>
             );

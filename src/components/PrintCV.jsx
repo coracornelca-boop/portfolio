@@ -155,8 +155,8 @@ export default function PrintCV() {
       <div className="print-main">
         {/* Header Title */}
         <header className="print-header">
-          <h1 className="print-name">BITODI</h1>
-          <h1 className="print-lastname">CORNELCA CLIANSENS</h1>
+          <div className="print-name">BITODI</div>
+          <div className="print-lastname">CORNELCA CLIANSENS</div>
           <div className="print-subtitle-bar">
             DÉVELOPPEUR MOBILE FLUTTER | DART • FLUTTER • FLUTTERFLOW • POSTGRESQL • SUPABASE • API REST
           </div>
@@ -183,7 +183,7 @@ export default function PrintCV() {
                 <div className="print-exp-header">
                   <div>
                     <strong className="print-exp-role">{exp.role}</strong>
-                    <div className="print-exp-company">{exp.company} — {exp.location}</div>
+                    <div className="print-exp-company">{exp.location ? `${exp.company} — ${exp.location}` : exp.company}</div>
                   </div>
                   <div className="print-exp-period">{exp.period}</div>
                 </div>
@@ -242,11 +242,13 @@ export default function PrintCV() {
                     <div className="print-project-year-badge">{proj.year}</div>
                   </div>
                   <p className="print-project-desc">{proj.description}</p>
-                  <ul className="print-project-features">
-                    {proj.features.slice(0, 4).map((feat, idx) => (
-                      <li key={idx}>{feat}</li>
-                    ))}
-                  </ul>
+                  {proj.features.length > 0 && (
+                    <ul className="print-project-features">
+                      {proj.features.slice(0, 4).map((feat, idx) => (
+                        <li key={idx}>{feat}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="print-project-tech">
                     {proj.tech.map((t, idx) => (
                       <span className="print-tech-chip" key={idx}>{t}</span>
@@ -265,7 +267,7 @@ export default function PrintCV() {
 
         {/* Footer availability banner */}
         <div className="print-availability-banner">
-          Disponible immédiatement — Stage / Emploi / Freelance
+          Disponible immédiatement — Emploi / Freelance
         </div>
       </div>
     </div>
