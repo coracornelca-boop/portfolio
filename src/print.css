@@ -1,0 +1,617 @@
+/* ==========================================================================
+   PRINT STYLES PRESERVATION
+   ========================================================================== */
+
+/* Par défaut sur l'écran, on cache complètement le CV imprimable */
+.print-cv-wrapper {
+  display: none;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #020818 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    font-family: 'Inter', sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* On cache tout le site React standard */
+  #root > .site {
+    display: none !important;
+  }
+
+  /* On affiche le conteneur du CV imprimable en grille double colonne A4 */
+  .print-cv-wrapper {
+    display: grid !important;
+    grid-template-columns: 33% 67% !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* SIDEBAR DE GAUCHE (Bleu marine) */
+  .print-sidebar {
+    background-color: #071d49 !important;
+    color: #ffffff !important;
+    padding: 24px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    height: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-photo-container {
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 8px !important;
+  }
+
+  .print-photo-ring {
+    position: relative !important;
+    width: 110px !important;
+    height: 110px !important;
+    border-radius: 50% !important;
+    border: 3px solid #ffffff !important;
+  }
+
+  .print-avatar {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    object-position: center 15% !important;
+  }
+
+  .print-photo-dot {
+    position: absolute !important;
+    width: 12px !important;
+    height: 12px !important;
+    background-color: #f5c842 !important;
+    border-radius: 50% !important;
+    top: 8px !important;
+    right: 4px !important;
+    border: 2px solid #071d49 !important;
+  }
+
+  .print-side-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .print-side-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 10.5pt !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid #f5c842 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+  }
+
+  .print-side-list {
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 0 !important;
+  }
+
+  .print-side-list li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 8pt !important;
+  }
+
+  .print-side-icon {
+    font-size: 10.5pt !important;
+  }
+
+  .print-side-list strong {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 7.5pt !important;
+  }
+
+  .print-side-list span {
+    color: #cbd5e1 !important;
+    word-break: break-all !important;
+  }
+
+  .print-bullet-list {
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-bullet-list li {
+    position: relative !important;
+    padding-left: 12px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.25 !important;
+    color: #f1f5f9 !important;
+  }
+
+  .print-bullet-list li::before {
+    content: "•" !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #f5c842 !important;
+  }
+
+  .print-langs {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .print-lang-item {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+
+  .print-lang-info {
+    display: flex !important;
+    justify-content: space-between !important;
+    font-size: 7.5pt !important;
+    font-weight: 600 !important;
+    color: #ffffff !important;
+  }
+
+  .print-lang-bar {
+    height: 5px !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-radius: 3px !important;
+    overflow: hidden !important;
+  }
+
+  .print-lang-fill {
+    height: 100% !important;
+    background: #f5c842 !important;
+    border-radius: 3px !important;
+  }
+
+  .print-qr-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin-top: 10px !important;
+    border: 1px solid rgba(255,255,255,0.15) !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    background: rgba(255,255,255,0.03) !important;
+  }
+
+  .print-qr-text {
+    font-weight: 800 !important;
+    font-size: 8pt !important;
+    color: #ffffff !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 2px !important;
+  }
+
+  .print-qr-subtext {
+    font-size: 6pt !important;
+    color: #cbd5e1 !important;
+    margin-bottom: 6px !important;
+    text-align: center !important;
+  }
+
+  .print-qr-container {
+    background: #ffffff !important;
+    padding: 5px !important;
+    border-radius: 5px !important;
+    display: inline-block !important;
+  }
+
+  .print-qr-img {
+    width: 65px !important;
+    height: 65px !important;
+    display: block !important;
+  }
+
+  .print-sidebar-footer {
+    margin-top: auto !important;
+    font-size: 6pt !important;
+    color: #cbd5e1 !important;
+    text-align: center !important;
+    word-break: break-all !important;
+  }
+
+  /* CONTENU PRINCIPAL DE DROITE (Blanc) */
+  .print-main {
+    background-color: #ffffff !important;
+    padding: 24px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .print-header {
+    border-bottom: 2px solid #071d49 !important;
+    padding-bottom: 6px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .print-name {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 26pt !important;
+    font-weight: 900 !important;
+    color: #071d49 !important;
+    line-height: 1.05 !important;
+  }
+
+  .print-lastname {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 26pt !important;
+    font-weight: 900 !important;
+    color: #071d49 !important;
+    line-height: 1.05 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .print-subtitle-bar {
+    font-size: 8.5pt !important;
+    color: #0f1f4e !important;
+    font-weight: 600 !important;
+    border-top: 1px solid #cbd5e1 !important;
+    padding-top: 4px !important;
+  }
+
+  .print-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  .print-section-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 10.5pt !important;
+    font-weight: 800 !important;
+    color: #071d49 !important;
+    border-bottom: 2px solid #071d49 !important;
+    padding-bottom: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 3px !important;
+    text-transform: uppercase !important;
+  }
+
+  .print-title-icon {
+    font-size: 10.5pt !important;
+  }
+
+  .print-profile-text {
+    font-size: 8pt !important;
+    line-height: 1.35 !important;
+    color: #334155 !important;
+    text-align: justify !important;
+  }
+
+  /* Formation Timeline */
+  .print-timeline {
+    position: relative !important;
+    padding-left: 14px !important;
+  }
+
+  .print-timeline::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 3px !important;
+    top: 5px !important;
+    bottom: 5px !important;
+    width: 2px !important;
+    background-color: #071d49 !important;
+  }
+
+  .print-timeline-item {
+    position: relative !important;
+    margin-bottom: 6px !important;
+  }
+
+  .print-timeline-item:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .print-timeline-dot {
+    position: absolute !important;
+    left: -14px !important;
+    top: 5px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background-color: #071d49 !important;
+  }
+
+  .print-timeline-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .print-timeline-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    font-size: 8pt !important;
+    color: #071d49 !important;
+  }
+
+  .print-timeline-year {
+    font-weight: 700 !important;
+    color: #475569 !important;
+  }
+
+  .print-timeline-school {
+    font-size: 7.2pt !important;
+    color: #475569 !important;
+  }
+
+  /* Projets Réalisés */
+  .print-projects {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .print-project-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    background-color: #f8fafc !important;
+  }
+
+  .print-project-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-bottom: 3px !important;
+  }
+
+  .print-project-icon-box {
+    font-size: 11pt !important;
+  }
+
+  .print-project-title-area {
+    font-size: 8pt !important;
+    color: #071d49 !important;
+    flex-grow: 1 !important;
+  }
+
+  .print-project-year-badge {
+    background-color: #071d49 !important;
+    color: #ffffff !important;
+    font-size: 7pt !important;
+    font-weight: 700 !important;
+    padding: 1px 5px !important;
+    border-radius: 3px !important;
+  }
+
+  .print-project-features {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .print-project-features li {
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+    color: #334155 !important;
+    position: relative !important;
+    padding-left: 8px !important;
+  }
+
+  .print-project-features li::before {
+    content: "-" !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #071d49 !important;
+  }
+
+  .print-project-link {
+    font-size: 7pt !important;
+    color: #475569 !important;
+  }
+
+  .print-project-link span {
+    color: #020818 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Compétences Techniques Grid */
+  .print-tech-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .print-tech-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 5px !important;
+    padding: 5px !important;
+    background-color: #f8fafc !important;
+  }
+
+  .print-tech-card-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 7pt !important;
+    font-weight: 800 !important;
+    color: #071d49 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    padding-bottom: 1px !important;
+    margin-bottom: 3px !important;
+    text-transform: uppercase !important;
+  }
+
+  .print-tech-list {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-tech-list li {
+    font-size: 6.8pt !important;
+    color: #334155 !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Mes Informations */
+  .print-infos-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    background-color: #f8fafc !important;
+  }
+
+  .print-infos-grid div {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .print-infos-grid strong {
+    font-size: 7pt !important;
+    color: #475569 !important;
+  }
+
+  .print-infos-grid span {
+    font-size: 7.8pt !important;
+    font-weight: 600 !important;
+    color: #020818 !important;
+  }
+
+  /* Banner de disponibilité */
+  .print-availability-banner {
+    background-color: #071d49 !important;
+    color: #ffffff !important;
+    text-align: center !important;
+    padding: 6px !important;
+    font-size: 7.5pt !important;
+    font-weight: 700 !important;
+    border-radius: 4px !important;
+    margin-top: 4px !important;
+  }
+
+  /* Expériences */
+  .print-experiences {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .print-exp-card {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    background-color: #f8fafc !important;
+  }
+
+  .print-exp-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    margin-bottom: 3px !important;
+  }
+
+  .print-exp-role {
+    font-size: 8pt !important;
+    color: #071d49 !important;
+  }
+
+  .print-exp-company {
+    font-size: 7pt !important;
+    color: #475569 !important;
+  }
+
+  .print-exp-period {
+    font-size: 7pt !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    white-space: nowrap !important;
+  }
+
+  .print-exp-tasks {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 2px 0 !important;
+  }
+
+  .print-exp-tasks li {
+    font-size: 7pt !important;
+    line-height: 1.25 !important;
+    color: #334155 !important;
+    position: relative !important;
+    padding-left: 8px !important;
+  }
+
+  .print-exp-tasks li::before {
+    content: "-" !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #071d49 !important;
+  }
+
+  .print-exp-result {
+    font-size: 7pt !important;
+    color: #10b981 !important;
+    margin-top: 2px !important;
+  }
+
+  .print-exp-result strong {
+    color: #071d49 !important;
+  }
+
+  /* Project descriptions in print */
+  .print-project-desc {
+    font-size: 7pt !important;
+    color: #475569 !important;
+    line-height: 1.25 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .print-project-subtitle {
+    font-size: 6.5pt !important;
+    color: #475569 !important;
+    font-weight: 400 !important;
+  }
+
+  .print-project-tech {
+    display: flex !important;
+    gap: 3px !important;
+    flex-wrap: wrap !important;
+    margin-top: 2px !important;
+  }
+
+  .print-tech-chip {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    color: #0f1f4e !important;
+    font-size: 6pt !important;
+    font-weight: 600 !important;
+    padding: 1px 4px !important;
+    border-radius: 3px !important;
+  }
+}

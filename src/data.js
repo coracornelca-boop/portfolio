@@ -13,6 +13,7 @@ export const personalInfo = {
   nationality: "Congolaise",
   available: true,
   github: "https://github.com/corabitodi92-hash",
+  tiktok: "https://www.tiktok.com/@corastartup",
   linkedin: "https://www.linkedin.com/in/cora-cornelca-710a70420",
   portfolio: "https://portfoliocora.netlify.app",
   projectUrl: "https://eic-manager.servepics.com/login",
